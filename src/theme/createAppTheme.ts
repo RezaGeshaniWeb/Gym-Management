@@ -5,7 +5,7 @@ import type { ThemeMode } from "@/types";
 
 const shared: ThemeOptions = {
   typography: {
-    fontFamily: "var(--font-app), Segoe UI, Tahoma, sans-serif",
+    fontFamily: "var(--font-app)",
     h4: { fontWeight: 700 },
     h5: { fontWeight: 700 },
     h6: { fontWeight: 600 },

@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  --font-app: var(--font-en), "Segoe UI", Tahoma, sans-serif;
   --app-bg: #f3f7f5;
   --app-fg: #14241e;
   --app-sidebar: #ffffff;
@@ -12,6 +13,10 @@
   --app-accent: #227359;
   --app-surface: #ffffff;
   --app-surface-2: #e8f1ec;
+}
+
+html[lang="fa"] {
+  --font-app: var(--font-fa), Tahoma, sans-serif;
 }
 
 .dark {

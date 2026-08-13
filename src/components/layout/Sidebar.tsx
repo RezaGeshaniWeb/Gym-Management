@@ -42,7 +42,9 @@ export function Sidebar({ open, onClose }: SidebarProps) {
       />
       <aside
         className={`fixed inset-y-0 start-0 z-50 flex w-72 flex-col border-e border-[var(--app-border)] bg-[var(--app-sidebar)] transition-transform duration-300 lg:static lg:translate-x-0 ${
-          open ? "translate-x-0" : "-translate-x-full rtl:translate-x-full"
+          open
+            ? "translate-x-0"
+            : "max-lg:-translate-x-full max-lg:rtl:translate-x-full"
         }`}
       >
         <div className="flex items-center justify-between gap-3 border-b border-[var(--app-border)] px-5 py-5">

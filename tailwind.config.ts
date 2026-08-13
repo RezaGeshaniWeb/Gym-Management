@@ -24,7 +24,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-app)", "Segoe UI", "Tahoma", "sans-serif"],
+        sans: ["var(--font-app)"],
       },
       transitionProperty: {
         theme: "background-color, border-color, color, fill, stroke, box-shadow",
