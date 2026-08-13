@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --app-bg: #f3f7f5;
+  --app-fg: #14241e;
+  --app-sidebar: #ffffff;
+  --app-navbar: rgba(255, 255, 255, 0.85);
+  --app-border: rgba(20, 36, 30, 0.1);
+  --app-muted: #4d635a;
+  --app-accent: #227359;
+  --app-surface: #ffffff;
+  --app-surface-2: #e8f1ec;
+}
+
+.dark {
+  --app-bg: #0f1614;
+  --app-fg: #e8f2ed;
+  --app-sidebar: #17201c;
+  --app-navbar: rgba(23, 32, 28, 0.9);
+  --app-border: rgba(255, 255, 255, 0.1);
+  --app-muted: #a7bfb4;
+  --app-accent: #4aab88;
+  --app-surface: #17201c;
+  --app-surface-2: #1f2c27;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--app-fg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 0% -20%, rgba(34, 115, 89, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(59, 110, 165, 0.08), transparent);
+}
+
+.dark body,
+html.dark body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 0% -20%, rgba(74, 171, 136, 0.16), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(138, 180, 248, 0.08), transparent);
+}
+
+.theme-transition,
+.theme-transition * {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease !important;
+}
+
+/* Avoid FOUC: default light until hydrated */
+html:not(.dark) {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}

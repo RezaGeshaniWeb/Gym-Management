@@ -1,0 +1,22 @@
+{
+  "title": "Payments",
+  "subtitle": "Record and track member payments",
+  "recordPayment": "Record Payment",
+  "editPayment": "Edit Payment",
+  "member": "Member",
+  "amount": "Amount",
+  "paymentDate": "Payment Date",
+  "paymentMethod": "Payment Method",
+  "notes": "Notes",
+  "cash": "Cash",
+  "card": "Card",
+  "transfer": "Transfer",
+  "history": "Payment History",
+  "searchPlaceholder": "Search by member name or notes...",
+  "empty": "No payments recorded yet.",
+  "deleteConfirm": "Are you sure you want to delete this payment?",
+  "revenueStats": "Revenue Statistics",
+  "monthlyRevenue": "This Month",
+  "totalRevenue": "All-Time Revenue",
+  "paymentCount": "Payments This Month"
+}

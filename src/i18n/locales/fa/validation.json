@@ -1,0 +1,19 @@
+{
+  "fullNameRequired": "نام کامل الزامی است",
+  "emailRequired": "ایمیل الزامی است",
+  "emailInvalid": "یک ایمیل معتبر وارد کنید",
+  "phoneRequired": "شماره تلفن الزامی است",
+  "phoneInvalid": "یک شماره تلفن معتبر وارد کنید",
+  "ageInvalid": "سن معتبر بین ۱ تا ۱۲۰ وارد کنید",
+  "planRequired": "لطفاً یک طرح اشتراک انتخاب کنید",
+  "joinDateRequired": "تاریخ عضویت الزامی است",
+  "datesRequired": "تاریخ شروع و پایان اشتراک الزامی است",
+  "endBeforeStart": "تاریخ پایان باید برابر یا بعد از تاریخ شروع باشد",
+  "planNameRequired": "نام طرح الزامی است",
+  "durationInvalid": "مدت باید حداقل ۱ ماه باشد",
+  "amountInvalid": "مبلغ معتبر وارد کنید",
+  "amountPositive": "مبلغ باید بیشتر از صفر باشد",
+  "memberRequired": "لطفاً یک عضو انتخاب کنید",
+  "paymentDateRequired": "تاریخ پرداخت الزامی است",
+  "paymentMethodRequired": "لطفاً روش پرداخت را انتخاب کنید"
+}

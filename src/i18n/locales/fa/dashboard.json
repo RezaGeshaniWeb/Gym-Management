@@ -1,0 +1,16 @@
+{
+  "title": "داشبورد",
+  "subtitle": "نمای کلی عملکرد باشگاه شما",
+  "totalMembers": "کل اعضا",
+  "activeMemberships": "اشتراک‌های فعال",
+  "expiredMemberships": "اشتراک‌های منقضی",
+  "todayAttendance": "حضور امروز",
+  "monthlyRevenue": "درآمد ماهانه",
+  "recentActivity": "فعالیت‌های اخیر",
+  "noActivity": "هنوز فعالیتی ثبت نشده است",
+  "activityPayment": "پرداخت ثبت شد",
+  "activityCheckIn": "ورود عضو",
+  "activityCheckOut": "خروج عضو",
+  "activityMember": "عضو جدید ثبت شد",
+  "quickStats": "آمار سریع"
+}

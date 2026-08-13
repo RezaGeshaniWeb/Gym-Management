@@ -1,0 +1,19 @@
+{
+  "title": "گزارش‌ها",
+  "subtitle": "بینش کسب‌وکار و گزارش‌های اشتراک",
+  "activeMembers": "اعضای فعال",
+  "expiredMemberships": "اشتراک‌های منقضی",
+  "monthlyRevenue": "درآمد ماهانه",
+  "attendanceReport": "گزارش حضور",
+  "memberName": "نام عضو",
+  "plan": "طرح",
+  "endDate": "تاریخ پایان",
+  "amount": "مبلغ",
+  "date": "تاریخ",
+  "checkInsToday": "ورودهای امروز",
+  "checkInsMonth": "ورودهای این ماه",
+  "emptyActive": "عضو فعالی وجود ندارد.",
+  "emptyExpired": "اشتراک منقضی‌ای وجود ندارد.",
+  "emptyRevenue": "درآمدی در این ماه ثبت نشده است.",
+  "emptyAttendance": "داده حضوری برای امروز وجود ندارد."
+}

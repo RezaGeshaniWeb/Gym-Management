@@ -1,0 +1,19 @@
+{
+  "fullNameRequired": "Full name is required",
+  "emailRequired": "Email is required",
+  "emailInvalid": "Enter a valid email address",
+  "phoneRequired": "Phone number is required",
+  "phoneInvalid": "Enter a valid phone number",
+  "ageInvalid": "Enter a valid age between 1 and 120",
+  "planRequired": "Please select a membership plan",
+  "joinDateRequired": "Join date is required",
+  "datesRequired": "Membership start and end dates are required",
+  "endBeforeStart": "End date must be on or after start date",
+  "planNameRequired": "Plan name is required",
+  "durationInvalid": "Duration must be at least 1 month",
+  "amountInvalid": "Enter a valid amount",
+  "amountPositive": "Amount must be greater than zero",
+  "memberRequired": "Please select a member",
+  "paymentDateRequired": "Payment date is required",
+  "paymentMethodRequired": "Please select a payment method"
+}

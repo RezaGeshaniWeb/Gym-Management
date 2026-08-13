@@ -1,0 +1,16 @@
+{
+  "title": "Dashboard",
+  "subtitle": "Overview of your gym performance",
+  "totalMembers": "Total Members",
+  "activeMemberships": "Active Memberships",
+  "expiredMemberships": "Expired Memberships",
+  "todayAttendance": "Today's Attendance",
+  "monthlyRevenue": "Monthly Revenue",
+  "recentActivity": "Recent Activity",
+  "noActivity": "No recent activity yet",
+  "activityPayment": "Payment recorded",
+  "activityCheckIn": "Member checked in",
+  "activityCheckOut": "Member checked out",
+  "activityMember": "New member joined",
+  "quickStats": "Quick statistics"
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Reports",
+  "subtitle": "Business insights and membership reports",
+  "activeMembers": "Active Members",
+  "expiredMemberships": "Expired Memberships",
+  "monthlyRevenue": "Monthly Revenue",
+  "attendanceReport": "Attendance Report",
+  "memberName": "Member Name",
+  "plan": "Plan",
+  "endDate": "End Date",
+  "amount": "Amount",
+  "date": "Date",
+  "checkInsToday": "Check-ins Today",
+  "checkInsMonth": "Check-ins This Month",
+  "emptyActive": "No active members.",
+  "emptyExpired": "No expired memberships.",
+  "emptyRevenue": "No revenue this month.",
+  "emptyAttendance": "No attendance data for today."
+}

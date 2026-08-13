@@ -1,0 +1,7 @@
+{
+  "light": "Light Mode",
+  "dark": "Dark Mode",
+  "toggle": "Toggle theme",
+  "switchedToLight": "Switched to light mode",
+  "switchedToDark": "Switched to dark mode"
+}

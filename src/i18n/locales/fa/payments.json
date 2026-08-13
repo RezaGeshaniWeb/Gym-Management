@@ -1,0 +1,22 @@
+{
+  "title": "پرداخت‌ها",
+  "subtitle": "ثبت و پیگیری پرداخت‌های اعضا",
+  "recordPayment": "ثبت پرداخت",
+  "editPayment": "ویرایش پرداخت",
+  "member": "عضو",
+  "amount": "مبلغ",
+  "paymentDate": "تاریخ پرداخت",
+  "paymentMethod": "روش پرداخت",
+  "notes": "یادداشت",
+  "cash": "نقدی",
+  "card": "کارت",
+  "transfer": "انتقال",
+  "history": "سابقه پرداخت",
+  "searchPlaceholder": "جستجو بر اساس نام عضو یا یادداشت...",
+  "empty": "هنوز پرداختی ثبت نشده است.",
+  "deleteConfirm": "آیا از حذف این پرداخت اطمینان دارید؟",
+  "revenueStats": "آمار درآمد",
+  "monthlyRevenue": "این ماه",
+  "totalRevenue": "درآمد کل",
+  "paymentCount": "تعداد پرداخت‌های این ماه"
+}

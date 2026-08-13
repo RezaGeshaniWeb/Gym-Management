@@ -1,0 +1,23 @@
+{
+  "title": "حضور و غياب",
+  "subtitle": "ثبت ورود و خروج اعضا",
+  "checkIn": "ورود",
+  "checkOut": "خروج",
+  "todayList": "حضور امروز",
+  "history": "سابقه حضور",
+  "selectMember": "انتخاب عضو",
+  "checkInTime": "زمان ورود",
+  "checkOutTime": "زمان خروج",
+  "member": "عضو",
+  "date": "تاریخ",
+  "emptyToday": "امروز حضوری ثبت نشده است.",
+  "emptyHistory": "هنوز سابقه حضوری وجود ندارد.",
+  "duplicateCheckIn": "این عضو امروز قبلاً وارد شده است.",
+  "noCheckIn": "این عضو امروز وارد نشده است.",
+  "alreadyCheckedOut": "این عضو امروز قبلاً خارج شده است.",
+  "checkInSuccess": "ورود با موفقیت ثبت شد",
+  "checkOutSuccess": "خروج با موفقیت ثبت شد",
+  "statusIn": "در باشگاه",
+  "statusOut": "خارج شده",
+  "searchHistory": "جستجوی سابقه بر اساس نام عضو..."
+}

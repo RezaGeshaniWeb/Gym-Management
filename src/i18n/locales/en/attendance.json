@@ -1,0 +1,23 @@
+{
+  "title": "Attendance",
+  "subtitle": "Track member check-ins and check-outs",
+  "checkIn": "Check In",
+  "checkOut": "Check Out",
+  "todayList": "Today's Attendance",
+  "history": "Attendance History",
+  "selectMember": "Select Member",
+  "checkInTime": "Check-in Time",
+  "checkOutTime": "Check-out Time",
+  "member": "Member",
+  "date": "Date",
+  "emptyToday": "No attendance recorded today.",
+  "emptyHistory": "No attendance history yet.",
+  "duplicateCheckIn": "This member has already checked in today.",
+  "noCheckIn": "This member has not checked in today.",
+  "alreadyCheckedOut": "This member has already checked out today.",
+  "checkInSuccess": "Checked in successfully",
+  "checkOutSuccess": "Checked out successfully",
+  "statusIn": "In Gym",
+  "statusOut": "Checked Out",
+  "searchHistory": "Search history by member name..."
+}
