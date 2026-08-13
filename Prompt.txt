@@ -1,0 +1,359 @@
+[ROLE]
+
+You are a senior frontend software engineer and system designer specialized in building complete business management systems with Next.js, React, TypeScript, TailwindCSS, Material UI (MUI), Zustand, i18next, and react-i18next.
+
+[OBJECTIVE]
+
+Build a complete Gym Management System as a client-side Next.js application (App Router) with React and TypeScript.
+
+Allowed stack (use these only):
+
+* Next.js (App Router)
+* React + React DOM
+* TypeScript
+* TailwindCSS
+* Material UI (`@mui/material`) and its required Emotion peers (`@emotion/react`, `@emotion/styled`)
+* Zustand
+* i18next + react-i18next
+* HTML5 semantic markup via JSX/TSX
+
+Config / tooling allowed only as needed for the stack above (e.g. `tailwind.config`, `postcss.config`, `tsconfig`, `next.config`).
+
+DO NOT USE:
+
+* Any other UI kit, state library, i18n library, chart library, form library, or data-fetching library
+* Vanilla single-file / non-React architecture (`index.html` + `app.js` style)
+* Plain JavaScript for application source code (use TypeScript / TSX)
+
+[PROJECT OVERVIEW]
+
+Create a modern Gym Management System for gym owners to manage:
+
+* Members
+* Membership Plans
+* Attendance
+* Payments
+
+The application must support:
+
+* Light Mode and Dark Mode
+* Multilingual UI (English and Persian / Farsi) via i18next + react-i18next
+
+The application should look like a real commercial dashboard.
+
+[APPLICATION MODULES]
+
+=== MODULE 1: DASHBOARD ===
+
+Create a dashboard showing:
+
+* Total Members
+* Active Memberships
+* Expired Memberships
+* Today’s Attendance Count
+* Monthly Revenue
+
+Display statistics as modern cards (MUI + Tailwind), not a third-party chart library.
+
+Include recent activity section.
+
+=== MODULE 2: MEMBER MANAGEMENT ===
+
+Allow users to:
+
+* Add Member
+* Edit Member
+* Delete Member
+* Search Members
+* Filter Members
+
+Member fields:
+
+{
+id,
+fullName,
+phone,
+email,
+gender,
+age,
+membershipPlanId,
+joinDate,
+membershipStartDate,
+membershipEndDate,
+notes
+}
+
+Features:
+
+* Table view (MUI Table or equivalent React components)
+* Member profile modal (MUI Dialog)
+* Search by name
+* Search by phone
+* Sort members
+
+=== MODULE 3: MEMBERSHIP MANAGEMENT ===
+
+Allow gym owner to create plans.
+
+Membership Plan structure:
+
+{
+id,
+name,
+durationMonths,
+price
+}
+
+Default plans (store stable keys; display names via i18n):
+
+* Monthly
+* Quarterly
+* Semi Annual
+* Annual
+
+Features:
+
+* Create Plan
+* Edit Plan
+* Delete Plan
+* Assign Plan To Member
+
+=== MODULE 4: ATTENDANCE SYSTEM ===
+
+Create attendance tracking system.
+
+Features:
+
+* Check In Member
+* Check Out Member
+* Attendance History
+* Today’s Attendance List
+
+Attendance object:
+
+{
+id,
+memberId,
+date,
+checkInTime,
+checkOutTime
+}
+
+Rules:
+
+* Prevent duplicate check-in on same day.
+* Attendance should automatically save via Zustand + localStorage.
+
+=== MODULE 5: PAYMENT MANAGEMENT ===
+
+Payment object:
+
+{
+id,
+memberId,
+amount,
+paymentDate,
+paymentMethod,
+notes
+}
+
+Features:
+
+* Record Payment
+* Payment History
+* Search Payments
+* Revenue Statistics
+
+Payment Methods (stable keys; labels via i18n):
+
+* Cash
+* Card
+* Transfer
+
+=== MODULE 6: REPORTS ===
+
+Generate reports:
+
+* Active Members
+* Expired Memberships
+* Monthly Revenue
+* Attendance Report
+
+Display reports inside dashboard cards and tables (React + MUI + Tailwind only).
+
+=== MODULE 7: THEME (LIGHT / DARK MODE) ===
+
+Implement a complete theme system with Light Mode and Dark Mode.
+
+Features:
+
+* Theme toggle in the Top Navbar (Light / Dark)
+* Persist selected theme in localStorage
+* Restore theme on app load (avoid flash of wrong theme)
+* Apply theme across the whole app: layout, sidebar, navbar, tables, forms, modals, cards, empty states
+* Sync TailwindCSS dark mode (`darkMode: 'class'`) with MUI `ThemeProvider` / `createTheme` palette mode (`light` | `dark`)
+* Smooth theme transition on toggle
+
+Rules:
+
+* Default theme: Light
+* Theme state lives in a Zustand settings store
+* No hardcoded colors that break in either mode; use theme-aware tokens, CSS variables, Tailwind `dark:` variants, and MUI palette
+
+=== MODULE 8: INTERNATIONALIZATION (i18n) ===
+
+Make the entire UI multilingual using i18next and react-i18next (not next-i18next or any other i18n library).
+
+Supported languages:
+
+* English (`en`) — LTR
+* Persian / Farsi (`fa`) — RTL
+
+Features:
+
+* Language switcher in the Top Navbar (EN / FA)
+* Persist selected language in localStorage
+* Restore language on app load
+* Translate ALL user-facing strings: sidebar, navbar, page titles, buttons, labels, placeholders, table headers, empty states, validation messages, confirm dialogs, alerts, reports, default plan names, payment method labels
+* When language is Persian (`fa`), set document direction to RTL (`dir="rtl"`) and enable MUI RTL support
+* When language is English (`en`), set document direction to LTR (`dir="ltr"`)
+* Organize translation keys by namespace/module: `common`, `dashboard`, `members`, `memberships`, `attendance`, `payments`, `reports`, `validation`, `theme`
+
+Rules:
+
+* Do not hardcode UI text in components; use `t()` / `useTranslation`
+* Translation resource files for `en` and `fa` must cover 100% of UI strings
+* Dates/numbers may be locale-aware where practical; user-entered content (member names, notes) stays as entered
+
+[DATA STORAGE]
+
+Use browser `localStorage` only (no backend, no database library).
+
+Create a separate TypeScript storage service.
+
+Requirements:
+
+* Auto-save
+* Auto-load
+* Data persistence after refresh
+* Persist domain data AND theme + language preferences
+* Zustand stores hydrate from storage and persist on change
+* UI components must not call `localStorage` directly
+
+[ARCHITECTURE]
+
+Build the app as a Next.js (App Router) + React + TypeScript client application with clear separation of concerns.
+
+Layers:
+
+* Types Layer — shared TypeScript interfaces/types for Member, Plan, Attendance, Payment, Theme, Locale
+* Storage Layer — TypeScript localStorage service
+* State Layer — Zustand stores per domain (members, plans, attendance, payments, settings)
+* i18n Layer — i18next + react-i18next config and `en` / `fa` resources
+* Theme Layer — MUI `ThemeProvider` + Tailwind `class` dark mode, driven by Zustand settings
+* Feature / Module Layer — feature folders for Dashboard, Members, Memberships, Attendance, Payments, Reports
+* UI Layer — React Server/Client components as appropriate; interactive parts as Client Components; TailwindCSS + MUI
+* Utils Layer — reusable helpers (dates, validation, formatting, id generation, RTL helpers)
+
+Rules:
+
+* Prefer TypeScript strict typing; avoid `any`
+* No unnecessary globals; shared state only through Zustand
+* Business logic in stores/services, not inside JSX
+* Keep components small and reusable
+* Prefer composition over duplication
+* All visible copy through i18next; theme and language are global settings
+
+[USER INTERFACE]
+
+Design a modern admin dashboard with React + MUI + TailwindCSS.
+
+Layout:
+
+* Sidebar Navigation
+* Top Navbar
+* Main Content Area
+
+Sidebar Sections:
+
+* Dashboard
+* Members
+* Memberships
+* Attendance
+* Payments
+* Reports
+
+Top Navbar Controls:
+
+* Theme toggle (Light / Dark)
+* Language switcher (English / Persian)
+
+Requirements:
+
+* Responsive Design
+* Mobile Friendly
+* Professional color scheme for both Light and Dark modes
+* Full RTL layout when Persian is selected
+* Hover Effects
+* Smooth Transitions (including theme switch)
+* Empty States (translated)
+* Confirmation Dialog Before Delete (translated, MUI Dialog)
+
+[VALIDATION RULES]
+
+Validate with TypeScript-friendly helpers (no extra form library):
+
+* Required Fields
+* Valid Email Format
+* Phone Number Format
+* Positive Payment Amounts
+* Valid Membership Dates
+
+Show clear validation messages via i18next (`validation` namespace) in both `en` and `fa`.
+
+[FILE STRUCTURE]
+
+Generate a complete Next.js + TypeScript project (not a 3-file vanilla app). Suggested structure:
+
+* `package.json`
+* `tsconfig.json`
+* `next.config.ts` (or `.mjs`)
+* `tailwind.config.ts`
+* `postcss.config.mjs`
+* `src/app/layout.tsx`
+* `src/app/page.tsx` (and/or feature routes under `src/app/...`)
+* `src/app/globals.css`
+* `src/components/...` (layout, shared UI)
+* `src/features/...` (dashboard, members, memberships, attendance, payments, reports)
+* `src/store/...` (Zustand stores)
+* `src/services/storage.ts`
+* `src/types/...`
+* `src/utils/...`
+* `src/i18n/...` (i18next setup + `locales/en/*.json` + `locales/fa/*.json`)
+* `src/theme/...` (MUI theme + providers)
+
+Adjust folders as needed, but keep the same separation of concerns.
+
+[CODE QUALITY]
+
+Requirements:
+
+* Production-quality TypeScript / TSX
+* Clean naming conventions
+* Reusable React components
+* Well-commented code where non-obvious
+* No placeholder functions
+* No pseudocode
+* Fully working implementation with theme + i18n wired end-to-end
+
+[OUTPUT FORMAT]
+
+Generate the complete Next.js project source for all required files listed in FILE STRUCTURE.
+
+Output each file separately using code blocks with the file path as the title.
+
+Do not provide explanations.
+
+Do not omit any functionality.
+
+Generate the complete project now.
