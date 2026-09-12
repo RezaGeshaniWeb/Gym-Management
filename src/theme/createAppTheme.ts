@@ -13,6 +13,16 @@ const shared: ThemeOptions = {
   },
   shape: { borderRadius: 12 },
   components: {
+    MuiCssBaseline: {
+      styleOverrides: {
+        html: {
+          fontFamily: "var(--font-app)",
+        },
+        body: {
+          fontFamily: "var(--font-app)",
+        },
+      },
+    },
     MuiButton: {
       styleOverrides: {
         root: {

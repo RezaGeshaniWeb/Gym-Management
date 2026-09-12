@@ -9,7 +9,7 @@ export const defaultGymData = (): GymData => ({
   payments: [],
   settings: {
     theme: "light",
-    language: "en",
+    language: "fa",
   },
 });
 
@@ -27,7 +27,7 @@ export function loadGymData(): GymData {
     payments: stored.payments ?? [],
     settings: {
       theme: stored.settings?.theme === "dark" ? "dark" : "light",
-      language: stored.settings?.language === "fa" ? "fa" : "en",
+      language: stored.settings?.language === "en" ? "en" : "fa",
     },
   };
 }

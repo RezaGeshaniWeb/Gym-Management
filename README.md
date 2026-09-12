@@ -1,194 +1,194 @@
-# Gym Management System (FitOps)
+# سیستم مدیریت باشگاه (FitOps)
 
-**Online Demo:** [https://gym-management-nine-eosin.vercel.app/](https://gym-management-nine-eosin.vercel.app/)
+**دمو آنلاین:** [https://gym-management-nine-eosin.vercel.app/](https://gym-management-nine-eosin.vercel.app/)
 
-A modern, client-side gym management dashboard for tracking members, membership plans, attendance, payments, and business reports. Built with Next.js (App Router), React, TypeScript, Tailwind CSS, Material UI, Zustand, and i18next.
+یک داشبورد مدرن و کلاینت‌ساید برای مدیریت باشگاه؛ شامل پیگیری اعضا، پلن‌های عضویت، حضور و غیاب، پرداخت‌ها و گزارش‌های کسب‌وکار. ساخته‌شده با Next.js (App Router)، React، TypeScript، Tailwind CSS، Material UI، Zustand و i18next.
 
-All data is stored in the browser via `localStorage` — no backend or database is required. Open the app, manage your gym, and everything persists across sessions.
-
----
-
-## Overview
-
-FitOps is a full-featured gym operations panel designed for small to mid-size fitness centers. It gives staff a single place to:
-
-- Register and manage members
-- Create and assign membership plans
-- Record daily check-ins and check-outs
-- Track payments and revenue
-- Review active/expired memberships and attendance insights
-
-The UI supports **English (LTR)** and **Persian (RTL)**, plus **light** and **dark** themes. Language and theme preferences are saved automatically.
+تمام داده‌ها در مرورگر و از طریق `localStorage` ذخیره می‌شوند — نیازی به بک‌اند یا دیتابیس نیست. اپ را باز کنید، باشگاه را مدیریت کنید و همه چیز بین نشست‌ها حفظ می‌شود.
 
 ---
 
-## Tech Stack
+## مرور کلی
 
-| Layer | Technology |
+FitOps یک پنل کامل عملیات باشگاه برای مراکز تناسب‌اندام کوچک تا متوسط است. به کارکنان یک مکان واحد می‌دهد برای:
+
+- ثبت و مدیریت اعضا
+- ایجاد و اختصاص پلن‌های عضویت
+- ثبت ورود و خروج روزانه
+- پیگیری پرداخت‌ها و درآمد
+- بررسی عضویت‌های فعال/منقضی و بینش‌های حضور
+
+رابط کاربری از **انگلیسی (LTR)** و **فارسی (RTL)**، به‌همراه تم **روشن** و **تاریک** پشتیبانی می‌کند. تنظیمات زبان و تم به‌صورت خودکار ذخیره می‌شوند. زبان پیش‌فرض فارسی و راست‌چین است.
+
+---
+
+## پشته فناوری
+
+| لایه | فناوری |
 | --- | --- |
-| Framework | Next.js 15 (App Router) |
-| UI | React 19, TypeScript |
-| Styling | Tailwind CSS, Material UI (MUI) |
-| State | Zustand |
-| i18n | i18next / react-i18next |
-| Persistence | Browser `localStorage` |
-| RTL support | Emotion cache + stylis-plugin-rtl |
+| فریم‌ورک | Next.js 15 (App Router) |
+| رابط کاربری | React 19، TypeScript |
+| استایل | Tailwind CSS، Material UI (MUI) |
+| وضعیت | Zustand |
+| چندزبانه | i18next / react-i18next |
+| پایداری داده | `localStorage` مرورگر |
+| پشتیبانی RTL | Emotion cache + stylis-plugin-rtl |
 
 ---
 
-## Features
+## امکانات
 
-### Dashboard
+### داشبورد
 
-- Overview of gym performance at a glance
-- Key statistics:
-  - Total members
-  - Active memberships
-  - Expired memberships
-  - Today's attendance count
-  - Monthly revenue
-- Recent activity feed (new members, check-ins/check-outs, payments)
+- نمای کلی عملکرد باشگاه در یک نگاه
+- آمار کلیدی:
+  - تعداد کل اعضا
+  - عضویت‌های فعال
+  - عضویت‌های منقضی
+  - تعداد حضور امروز
+  - درآمد ماهانه
+- فید فعالیت‌های اخیر (اعضای جدید، ورود/خروج، پرداخت‌ها)
 
-### Members Management
+### مدیریت اعضا
 
-- Full CRUD: add, edit, view, and delete members
-- Member profile fields:
-  - Full name, phone, email
-  - Gender (male / female / other)
-  - Age
-  - Membership plan
-  - Join date, membership start & end dates
-  - Notes
-- Search by name or phone
-- Filter by membership status (active / expired / all)
-- Filter by gender
-- Sort by name, phone, join date, membership end date, or age
-- Profile modal for quick member details
-- Confirmation dialog before delete
+- CRUD کامل: افزودن، ویرایش، مشاهده و حذف اعضا
+- فیلدهای پروفایل عضو:
+  - نام کامل، تلفن، ایمیل
+  - جنسیت (مرد / زن / سایر)
+  - سن
+  - پلن عضویت
+  - تاریخ عضویت، تاریخ شروع و پایان عضویت
+  - یادداشت‌ها
+- جستجو بر اساس نام یا تلفن
+- فیلتر بر اساس وضعیت عضویت (فعال / منقضی / همه)
+- فیلتر بر اساس جنسیت
+- مرتب‌سازی بر اساس نام، تلفن، تاریخ عضویت، تاریخ پایان عضویت یا سن
+- مودال پروفایل برای جزئیات سریع عضو
+- دیالوگ تأیید قبل از حذف
 
-### Membership Plans
+### پلن‌های عضویت
 
-- Create, edit, and delete membership plans
-- Default plans included out of the box:
-  - Monthly
-  - Quarterly
-  - Semi Annual
-  - Annual
-- Custom plans with name, duration (months), and price
-- Assign a plan to a member with a chosen start date (end date calculated automatically)
-- Distinguishes default vs custom plans
+- ایجاد، ویرایش و حذف پلن‌های عضویت
+- پلن‌های پیش‌فرض آماده:
+  - ماهانه
+  - سه‌ماهه
+  - شش‌ماهه
+  - سالانه
+- پلن‌های سفارشی با نام، مدت (ماه) و قیمت
+- اختصاص پلن به عضو با تاریخ شروع انتخابی (تاریخ پایان به‌صورت خودکار محاسبه می‌شود)
+- تمایز بین پلن‌های پیش‌فرض و سفارشی
 
-### Attendance Tracking
+### پیگیری حضور و غیاب
 
-- Check-in and check-out for selected members
-- Today's attendance list with status (in gym / checked out)
-- Full attendance history with search by member name
-- Duplicate check-in prevention (same member cannot check in twice in one day)
-- Guardrails for check-out without check-in and already checked-out members
-- Success and error feedback via snackbars
+- ثبت ورود و خروج برای اعضای انتخاب‌شده
+- لیست حضور امروز با وضعیت (در باشگاه / خارج‌شده)
+- تاریخچه کامل حضور با جستجو بر اساس نام عضو
+- جلوگیری از ورود تکراری (همان عضو نمی‌تواند در یک روز دو بار وارد شود)
+- محافظت در برابر خروج بدون ورود و خروج مجدد اعضای خارج‌شده
+- بازخورد موفقیت و خطا از طریق snackbar
 
-### Payments
+### پرداخت‌ها
 
-- Record, edit, and delete member payments
-- Payment methods: cash, card, transfer
-- Fields: member, amount, date, method, notes
-- Search payment history by member name or notes
-- Revenue statistics:
-  - This month's revenue
-  - All-time revenue
-  - Payment count for the current month
-- Form validation for required fields
+- ثبت، ویرایش و حذف پرداخت‌های اعضا
+- روش‌های پرداخت: نقد، کارت، انتقال
+- فیلدها: عضو، مبلغ، تاریخ، روش، یادداشت‌ها
+- جستجوی تاریخچه پرداخت بر اساس نام عضو یا یادداشت
+- آمار درآمد:
+  - درآمد این ماه
+  - درآمد کل
+  - تعداد پرداخت‌های ماه جاری
+- اعتبارسنجی فرم برای فیلدهای الزامی
 
-### Reports
+### گزارش‌ها
 
-- Active members list with plan and end date
-- Expired memberships list
-- Monthly revenue breakdown
-- Attendance report (check-ins today and this month)
-- Summary stat cards for quick business insights
+- لیست اعضای فعال همراه با پلن و تاریخ پایان
+- لیست عضویت‌های منقضی
+- تفکیک درآمد ماهانه
+- گزارش حضور (ورودهای امروز و این ماه)
+- کارت‌های آماری خلاصه برای بینش سریع کسب‌وکار
 
-### Theme & Localization
+### تم و بومی‌سازی
 
-- Light / dark theme toggle (persisted)
-- English (LTR) and Persian (RTL) language switch (persisted)
-- Locale-aware number, currency, and date formatting
-- Responsive layout with collapsible sidebar on mobile
+- تغییر تم روشن / تاریک (ذخیره‌شونده)
+- تغییر زبان انگلیسی (LTR) و فارسی (RTL) (ذخیره‌شونده)
+- قالب‌بندی عدد، ارز و تاریخ متناسب با زبان
+- چیدمان واکنش‌گرا با سایدبار جمع‌شونده در موبایل
 
-### Data Persistence
+### پایداری داده
 
-- Client-side storage via a dedicated storage service
-- Zustand stores for members, plans, attendance, payments, and settings
-- Data survives page reloads; no server setup needed
+- ذخیره‌سازی کلاینت‌ساید از طریق سرویس ذخیره‌سازی اختصاصی
+- استورهای Zustand برای اعضا، پلن‌ها، حضور، پرداخت‌ها و تنظیمات
+- داده‌ها پس از رفرش صفحه باقی می‌مانند؛ نیازی به راه‌اندازی سرور نیست
 
 ---
 
-## Project Structure
+## ساختار پروژه
 
 ```
 src/
-├── app/                  # Next.js App Router pages
-├── components/           # Shared UI (layout, dialogs, stats, icons)
-├── features/             # Feature pages (dashboard, members, etc.)
-├── i18n/                 # English & Persian translation files
-├── services/             # localStorage persistence service
-├── store/                # Zustand stores
-├── theme/                # MUI theme, Emotion cache, providers
-├── types/                # Shared TypeScript types
-└── utils/                # Dates, validation, defaults, helpers
+├── app/                  # صفحات Next.js App Router
+├── components/           # UI مشترک (چیدمان، دیالوگ‌ها، آمار، آیکون‌ها)
+├── features/             # صفحات ویژگی (داشبورد، اعضا و ...)
+├── i18n/                 # فایل‌های ترجمه انگلیسی و فارسی
+├── services/             # سرویس پایداری localStorage
+├── store/                # استورهای Zustand
+├── theme/                # تم MUI، کش Emotion، ارائه‌دهنده‌ها
+├── types/                # تایپ‌های مشترک TypeScript
+└── utils/                # تاریخ، اعتبارسنجی، پیش‌فرض‌ها، کمک‌کننده‌ها
 ```
 
-### Main Routes
+### مسیرهای اصلی
 
-| Path | Description |
+| مسیر | توضیح |
 | --- | --- |
-| `/` | Dashboard |
-| `/members` | Members management |
-| `/memberships` | Membership plans |
-| `/attendance` | Check-in / check-out |
-| `/payments` | Payments & revenue |
-| `/reports` | Business reports |
+| `/` | داشبورد |
+| `/members` | مدیریت اعضا |
+| `/memberships` | پلن‌های عضویت |
+| `/attendance` | ورود / خروج |
+| `/payments` | پرداخت‌ها و درآمد |
+| `/reports` | گزارش‌های کسب‌وکار |
 
 ---
 
-## Getting Started
+## شروع به کار
 
-### Prerequisites
+### پیش‌نیازها
 
-- Node.js 18+ (recommended)
+- Node.js نسخه ۱۸ یا بالاتر (پیشنهادی)
 - npm
 
-### Install & Run
+### نصب و اجرا
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+آدرس [http://localhost:3000](http://localhost:3000) را در مرورگر باز کنید.
 
-### Other Scripts
+### اسکریپت‌های دیگر
 
 ```bash
-npm run build    # Production build
-npm run start    # Start production server
-npm run lint     # Run ESLint
+npm run build    # بیلد پروداکشن
+npm run start    # اجرای سرور پروداکشن
+npm run lint     # اجرای ESLint
 ```
 
 ---
 
-## Usage Tips
+## نکات استفاده
 
-1. Start by reviewing or creating **membership plans**.
-2. Add **members** and assign a plan (or use Assign Plan from Memberships).
-3. Use **Attendance** daily for check-in / check-out.
-4. Record **payments** as members renew or pay.
-5. Open **Reports** and **Dashboard** for status and revenue overview.
-6. Switch language or theme anytime from the top navbar; preferences are saved.
+1. ابتدا پلن‌های **عضویت** را بررسی یا ایجاد کنید.
+2. **اعضا** را اضافه کنید و یک پلن اختصاص دهید (یا از Assign Plan در بخش Memberships استفاده کنید).
+3. روزانه از **حضور و غیاب** برای ورود / خروج استفاده کنید.
+4. هنگام تمدید یا پرداخت، **پرداخت‌ها** را ثبت کنید.
+5. برای وضعیت و نمای درآمد، **گزارش‌ها** و **داشبورد** را باز کنید.
+6. هر زمان از نوار بالای صفحه زبان یا تم را عوض کنید؛ تنظیمات ذخیره می‌شوند.
 
 ---
 
-## Notes
+## نکات
 
-- This is a **front-end only** application. Data lives in the browser (`localStorage` key: `gym-management-data`).
-- Clearing site data or using another browser/device will not show the same records.
-- Ideal for demos, local gym tooling, and learning a modern React/Next.js stack.
+- این یک اپلیکیشن **صرفاً فرانت‌اند** است. داده‌ها در مرورگر زندگی می‌کنند (کلید `localStorage`: `gym-management-data`).
+- پاک کردن داده‌های سایت یا استفاده از مرورگر/دستگاه دیگر، همان رکوردها را نشان نمی‌دهد.
+- مناسب دمو، ابزار محلی باشگاه، و یادگیری پشته مدرن React/Next.js است.

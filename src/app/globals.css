@@ -2,8 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "Kalameh";
+  src: url("/font/Kalameh-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --font-app: var(--font-en), "Segoe UI", Tahoma, sans-serif;
+  --font-fa: "Kalameh", Tahoma, "Segoe UI", sans-serif;
+  --font-en-fallback: "Segoe UI", system-ui, sans-serif;
+  /* Default: Persian */
+  --font-app: var(--font-fa);
   --app-bg: #f3f7f5;
   --app-fg: #14241e;
   --app-sidebar: #ffffff;
@@ -16,7 +27,11 @@
 }
 
 html[lang="fa"] {
-  --font-app: var(--font-fa), Tahoma, sans-serif;
+  --font-app: var(--font-fa);
+}
+
+html[lang="en"] {
+  --font-app: var(--font-en), var(--font-en-fallback);
 }
 
 .dark {
@@ -38,6 +53,7 @@ body {
 
 body {
   margin: 0;
+  font-family: var(--font-app);
   background: var(--app-bg);
   color: var(--app-fg);
   background-image:
@@ -61,11 +77,103 @@ html.dark body {
     box-shadow 0.25s ease !important;
 }
 
-/* Avoid FOUC: default light until hydrated */
 html:not(.dark) {
   color-scheme: light;
 }
 
 html.dark {
   color-scheme: dark;
+}
+
+@keyframes app-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes app-loading-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.88;
+  }
+}
+
+.app-loading-spinner {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 3px solid var(--app-border);
+  border-top-color: var(--app-accent);
+  animation: app-loading-spin 0.85s linear infinite;
+}
+
+.app-loading-mark {
+  display: flex;
+  width: 4rem;
+  height: 4rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  background: var(--app-accent);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--app-accent) 35%, transparent);
+  animation: app-loading-pulse 1.6s ease-in-out infinite;
+}
+
+#app-boot-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  background: var(--app-bg);
+  color: var(--app-fg);
+  direction: rtl;
+}
+
+html[lang="en"] #app-boot-loader {
+  direction: ltr;
+}
+
+#app-boot-loader .boot-text {
+  text-align: center;
+}
+
+#app-boot-loader .boot-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+#app-boot-loader .boot-subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--app-muted);
+}
+
+.boot-en {
+  display: none;
+}
+
+html[lang="en"] .boot-en {
+  display: inline;
+}
+
+html[lang="en"] .boot-fa {
+  display: none;
+}
+
+#app-boot-loader[data-ready="true"] {
+  display: none;
 }

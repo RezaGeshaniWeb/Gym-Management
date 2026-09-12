@@ -16,7 +16,7 @@ interface SettingsState {
 
 export const useSettingsStore = create<SettingsState>((set, get) => ({
   theme: "light",
-  language: "en",
+  language: "fa",
   hydrated: false,
 
   hydrate: () => {

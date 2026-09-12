@@ -48,7 +48,7 @@ const resources = {
 
 export const defaultNS = "common";
 
-export function initI18n(language: "en" | "fa" = "en") {
+export function initI18n(language: "en" | "fa" = "fa") {
   if (i18n.isInitialized) {
     void i18n.changeLanguage(language);
     return i18n;
@@ -57,7 +57,7 @@ export function initI18n(language: "en" | "fa" = "en") {
   void i18n.use(initReactI18next).init({
     resources,
     lng: language,
-    fallbackLng: "en",
+    fallbackLng: "fa",
     defaultNS,
     ns: [
       "common",
